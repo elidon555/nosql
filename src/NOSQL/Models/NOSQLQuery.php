@@ -189,8 +189,10 @@ final class NOSQLQuery
                 yield $row;
                 continue;
             }
+            // The model is shared by all the rows and feed() only fills an empty _id
+            $model->_id = $model->_last_update = null;
             $model->feed($row, true);
-            yield $model->getDtoCopy(true);
+            yield $model->getDtoCopy();
         }
     }
 
